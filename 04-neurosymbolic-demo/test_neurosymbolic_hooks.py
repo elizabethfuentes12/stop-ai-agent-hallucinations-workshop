@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """
 Neurosymbolic validation using Strands Hooks
 Replaces validation logic inside tools with centralized hook

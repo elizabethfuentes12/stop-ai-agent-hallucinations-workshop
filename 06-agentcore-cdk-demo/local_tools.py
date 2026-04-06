@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Hotel booking tools backed by DynamoDB.
 
 Used locally (notebook) and as the basis for Lambda functions.

@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Token Comparison App - Measures token savings in semantic tool discovery"""
 import sys
 import io

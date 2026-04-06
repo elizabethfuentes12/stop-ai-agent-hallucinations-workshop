@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """
 Travel Agent Demo: Traditional RAG vs Graph-RAG Comparison
 """
@@ -8,7 +10,6 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from strands import Agent, tool
-from strands.models.openai import OpenAIModel
 from neo4j import GraphDatabase
 import faiss
 import json
@@ -83,14 +84,23 @@ def query_knowledge_graph(cypher_query: str) -> str:
         finally:
             driver.close()
 
-MODEL = OpenAIModel(model_id="gpt-4o-mini")
+# Model configuration — Amazon Bedrock (default, requires AWS credentials)
+# Strands Agents uses Bedrock by default. No extra import needed.
+#
+# To use a different provider (e.g., OpenAI), install the extra and configure:
+#   pip install "strands-agents[openai]"
+#   from strands.models.openai import OpenAIModel
+#   MODEL = OpenAIModel(model_id="gpt-4o-mini")
+#   (requires OPENAI_API_KEY env var — get one at https://platform.openai.com/api-keys)
+#
+# See all providers: https://strandsagents.com/docs/user-guide/concepts/model-providers/
 
 # Traditional RAG Agent
 rag_agent = Agent(
     name="RAG_Agent",
     system_prompt="You are a travel agent. Use vector search to find relevant FAQ information.",
     tools=[search_faqs],
-    model=MODEL
+    # model=MODEL  # Uncomment if using a custom model provider
 )
 
 # Graph-RAG Agent
@@ -98,7 +108,7 @@ graph_agent = Agent(
     name="GraphRAG_Agent",
     system_prompt="You are a travel agent. Use the knowledge base to answer questions accurately. You can run multiple queries to explore the data.",
     tools=[query_knowledge_graph],
-    model=MODEL
+    # model=MODEL  # Uncomment if using a custom model provider
 )
 
 print("="*70)

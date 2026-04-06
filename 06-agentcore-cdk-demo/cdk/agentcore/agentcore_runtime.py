@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """AgentCore Runtime deployment for the booking agent."""
 
 from constructs import Construct

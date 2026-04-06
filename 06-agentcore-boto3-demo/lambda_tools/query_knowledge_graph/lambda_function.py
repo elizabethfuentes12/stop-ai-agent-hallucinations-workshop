@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Lambda: query_knowledge_graph — executes Cypher queries against Neo4j.
 
 Neo4j runs on the Code Editor EC2 instance. This Lambda runs in the same

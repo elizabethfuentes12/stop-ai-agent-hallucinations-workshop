@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """
 Cleanup ALL resources created by the AgentCore workshop notebook.
 Standalone — no imports from other files.

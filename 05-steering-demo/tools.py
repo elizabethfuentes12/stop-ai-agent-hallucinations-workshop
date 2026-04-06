@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Booking tools — clean, no validation logic.
 
 Same tools used by both approaches (Hooks and Agent Control).

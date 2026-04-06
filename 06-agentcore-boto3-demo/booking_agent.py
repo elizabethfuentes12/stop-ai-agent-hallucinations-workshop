@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Hotel Booking Agent — AgentCore Runtime entry point.
 
 Connects to AgentCore Gateway via MCP (Model Context Protocol) to access tools.

@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """GraphRAG stack: AuraDB Free + automated graph build + query Lambda.
 
 Deploys independently from the booking agent stack.

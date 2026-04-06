@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Lambda: build_graph — builds knowledge graph in Neo4j AuraDB from S3 documents.
 
 Triggered as a CDK Custom Resource after BucketDeployment completes.

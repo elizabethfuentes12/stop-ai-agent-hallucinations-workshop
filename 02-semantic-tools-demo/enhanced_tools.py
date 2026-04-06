@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """
 Enhanced Travel Agent Tools
 Combines mock tools with real hotel database access
@@ -5,16 +7,12 @@ Combines mock tools with real hotel database access
 import os
 from strands import tool
 
-# Try to import Neo4j tools (optional)
+# Try to import Neo4j tools from the Graph-RAG demo (Module 1)
 try:
     import sys
-    sys.path.append('../01-hotel-rag-demo/tools')
+    sys.path.append('../01-graphrag-demo/tools')
     from graph_tool import search_hotels_by_country, get_top_rated_hotels
     NEO4J_AVAILABLE = True
-    # Configure Neo4j
-    os.environ['NEO4J_URI'] = os.getenv('NEO4J_URI', 'neo4j://127.0.0.1:7687')
-    os.environ['NEO4J_USER'] = os.getenv('NEO4J_USER', 'neo4j')
-    os.environ['NEO4J_PASSWORD'] = os.getenv('NEO4J_PASSWORD', 'password')
 except ImportError:
     NEO4J_AVAILABLE = False
 
