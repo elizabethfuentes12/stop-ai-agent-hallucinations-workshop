@@ -191,7 +191,7 @@ If you add new documents with new entity types (Restaurant, Airport, etc.), the 
 
 ## 🔍 Troubleshooting
 
-**APOC not found:** Install APOC plugin in Neo4j Desktop and restart
+**APOC not found:** APOC (Awesome Procedures On Cypher) is a Neo4j plugin that provides utility functions needed for graph operations. Install the APOC plugin in Neo4j Desktop from the Plugins tab, then restart the database.
 
 **Graph build slow:** Each document takes ~30s (LLM extraction). 300 docs ≈ 2.5 hours. Run once.
 
