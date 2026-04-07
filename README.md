@@ -51,7 +51,7 @@ Each demo builds on the previous one. You can run any demo independently, but th
 
 - Python 3.9+
 - [uv](https://docs.astral.sh/uv/) package manager
-- [OpenAI API key](https://platform.openai.com/api-keys) (or any [Strands-supported provider](https://strandsagents.com/docs/user-guide/concepts/model-providers/bedrock/): Amazon Bedrock, Anthropic, Ollama)
+- [OpenAI API key](https://platform.openai.com/api-keys) (or any [Strands-supported provider](https://strandsagents.com/docs/user-guide/concepts/model-providers/amazon-bedrock/): Amazon Bedrock, Anthropic, Ollama)
 
 ### Run Any Demo
 
@@ -91,7 +91,7 @@ Demos 02-05 run in under 5 minutes. Demo 01 has a lite mode (30 docs, ~15 minute
 
 ### What LLM providers are supported?
 
-All demos default to Amazon Bedrock (Claude Sonnet 4) but work with any provider supported by Strands Agents: Anthropic API, OpenAI, Ollama (local models), or any OpenAI-compatible endpoint. See [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/bedrock/) for configuration.
+All demos default to Amazon Bedrock (Claude Sonnet 4) but work with any provider supported by Strands Agents: Anthropic API, OpenAI, Ollama (local models), or any OpenAI-compatible endpoint. See [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/amazon-bedrock/) for configuration.
 
 ---
 
@@ -103,7 +103,7 @@ All demos default to Amazon Bedrock (Claude Sonnet 4) but work with any provider
 
 **OpenTelemetry warnings:** "Failed to detach context" warnings in demos 03-05 are harmless and do not affect functionality.
 
-**Model alternatives:** Change the model in any demo by modifying the `OpenAIModel()` constructor. See [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/bedrock/) for all supported options.
+**Model alternatives:** Change the model in any demo by modifying the `OpenAIModel()` constructor. See [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/amazon-bedrock/) for all supported options.
 
 For demo-specific issues, check the troubleshooting section in each demo's README.
 

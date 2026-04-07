@@ -58,7 +58,7 @@ swap_tools(agent, new_tools)  # agent.messages preserved
 
 Traditional frameworks require agent recreation to change tools, losing conversation state. Strands maintains memory while tools change dynamically.
 
-Learn more: [Strands Tool Registry](https://strandsagents.com/docs/user-guide/concepts/tools/overview/)
+Learn more: [Strands Tool Registry](https://strandsagents.com/docs/user-guide/concepts/tools/custom-tools/)
 
 ## Setup
 
@@ -72,7 +72,7 @@ Learn more: [Strands Tool Registry](https://strandsagents.com/docs/user-guide/co
 
 This demo uses Amazon Bedrock by default (requires AWS credentials). Strands Agents uses Bedrock when no model is specified.
 
-You can swap the model for any provider supported by Strands — Amazon Bedrock, Anthropic, Ollama, etc. See [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/bedrock/) for configuration.
+You can swap the model for any provider supported by Strands — Amazon Bedrock, Anthropic, Ollama, etc. See [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/amazon-bedrock/) for configuration.
 
 ### Configure Environment Variables
 

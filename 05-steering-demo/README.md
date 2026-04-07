@@ -91,7 +91,7 @@ This demo uses the **server approach**. See the [Agent Control docs](https://doc
 ## Prerequisites
 
 - Python 3.9+
-- OpenAI API key — get one at https://platform.openai.com/api-keys (or use any [supported model provider](https://strandsagents.com/docs/user-guide/concepts/model-providers/bedrock/) such as Amazon Bedrock or Anthropic)
+- OpenAI API key — get one at https://platform.openai.com/api-keys (or use any [supported model provider](https://strandsagents.com/docs/user-guide/concepts/model-providers/amazon-bedrock/) such as Amazon Bedrock or Anthropic)
 - [Agent Control server](https://docs.agentcontrol.dev/) running locally (see [setup instructions](https://github.com/agentcontrol/agent-control))
 
 ---
@@ -184,7 +184,7 @@ Stop the Agent Control server following the [shutdown instructions](https://docs
 - [Agent Control Plugin](https://strandsagents.com/docs/community/plugins/agent-control/) — Strands integration docs
 - [Strands Hooks](https://strandsagents.com/docs/user-guide/concepts/agents/hooks/) — `BeforeToolCallEvent`, `cancel_tool`
 - [Strands Steering](https://strandsagents.com/docs/user-guide/concepts/plugins/steering/) — `Guide`, `Proceed`, `SteeringHandler`
-- [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/bedrock/) — Swap to Amazon Bedrock, Anthropic, Ollama
+- [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/amazon-bedrock/) — Swap to Amazon Bedrock, Anthropic, Ollama
 
 ### Agent Control
 - [Agent Control GitHub](https://github.com/agentcontrol/agent-control) — Open source, Apache 2.0

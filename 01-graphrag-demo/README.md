@@ -7,7 +7,7 @@
 [![Neo4j](https://img.shields.io/badge/Neo4j-Graph--RAG-4581C3.svg?style=flat&logo=neo4j)](https://neo4j.com)
 [![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-blue.svg?style=flat)](https://github.com/facebookresearch/faiss)
 
-> Traditional RAG makes AI agents hallucinate statistics and aggregations. This demo compares RAG (FAISS) vs Graph-RAG (Neo4j) on 300 hotel FAQ documents to measure which approach reduces hallucinations.
+> Traditional RAG makes AI agents hallucinate statistics and aggregations. This demo compares RAG ([FAISS](https://github.com/facebookresearch/faiss), a vector similarity search library) vs Graph-RAG ([Neo4j](https://neo4j.com), a graph database) on 300 hotel FAQ documents to measure which approach reduces hallucinations.
 
 ![Agentic RAG vs Agentic Graph-RAG comparison](images/rag-hallucination-problem.png)
 
@@ -48,7 +48,7 @@ Graph-RAG solves this with:
 
 Two agents query the same 300 hotel FAQs with different approaches:
 - **RAG Agent** → FAISS similarity search → top 3 docs → LLM summarizes
-- **Graph-RAG Agent** → LLM writes Cypher (Text2Cypher) → Neo4j executes → precise results
+- **Graph-RAG Agent** → LLM writes Cypher queries from natural language (Text2Cypher) → Neo4j executes → precise results
 
 ## 🚀 Quick Start
 
@@ -197,7 +197,7 @@ If you add new documents with new entity types (Restaurant, Airport, etc.), the 
 
 **API errors:** Check has valid `OPENAI_API_KEY`
 
-**Model alternatives:** All demos work with OpenAI, Anthropic, or Ollama — see [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/bedrock/)
+**Model alternatives:** All demos work with OpenAI, Anthropic, or Ollama — see [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/amazon-bedrock/)
 
 This demo uses Strands Agents. The same Graph-RAG pattern (knowledge graph + Text2Cypher) can be implemented with LangGraph, CrewAI, AutoGen, Haystack, or any framework that supports custom tool calling.
 
