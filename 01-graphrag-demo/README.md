@@ -79,12 +79,19 @@ NEO4J_PASSWORD=your_neo4j_password_here
 ```
 
 **How to get credentials:**
-- **OpenAI API Key**: Get from [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
-- **Neo4j Password**: The password you set when creating your database in Neo4j Desktop or during Neo4j installation
+- **AWS Credentials**: Configure via `aws configure` (Amazon Bedrock access required)
+- **Neo4j Password**: Retrieved from AWS Secrets Manager or the password you set during Neo4j setup
 
-### 3. Extract Data
+### 3. Download and Extract Data
+
+This demo uses the [Hotel Booking Demand dataset](https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand) adapted as hotel FAQ documents for knowledge graph construction.
+
+**At an AWS Event:** The data is pre-loaded. Skip this step.
+
+**Self-paced:** Download `hotel-faqs.zip` from the workshop assets and extract:
 
 ```bash
+# Download from workshop assets (link provided during setup)
 unzip hotel-faqs.zip -d data/
 ```
 
