@@ -206,9 +206,11 @@ def get_currency_exchange(from_currency: str, to_currency: str, amount: float) -
 @tool
 def get_travel_documents(destination_country: str, origin_country: str) -> str:
     """Get visa and travel document requirements."""
-    if destination_country in ['France', 'Spain', 'Italy', 'Netherlands']:
-        if origin_country == 'USA':
-            return f"US citizens can visit {destination_country} visa-free for up to 90 days (Schengen). Valid passport required."
+    schengen_countries = ['France', 'Spain', 'Italy', 'Netherlands', 'Germany', 'Portugal']
+    visa_free_origins = ['USA', 'Canada', 'UK', 'Australia', 'Japan', 'Brazil', 'Mexico']
+    if destination_country in schengen_countries:
+        if origin_country in visa_free_origins:
+            return f"{origin_country} passport holders can visit {destination_country} visa-free for up to 90 days (Schengen area). Valid passport required."
     return f"Check embassy website for {destination_country} visa requirements from {origin_country}."
 
 # ============================================================================

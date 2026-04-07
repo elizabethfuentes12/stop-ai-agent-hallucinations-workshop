@@ -34,9 +34,9 @@ Semantic tool selection filters tools **before** the agent sees them:
 
 **Results**: Improved accuracy, fewer tokens
 
-### Why Strands Agents Makes This Production-Ready
+### Why Strands Agents Supports This at Scale
 
-Strands Agents provides native capabilities that enable semantic tool selection in production:
+Strands Agents provides native capabilities that enable semantic tool selection in deployed applications (handling dynamic tools, preserving state, and managing concurrent requests):
 
 **1. Dynamic Tool Swapping**
 ```python
@@ -58,7 +58,7 @@ swap_tools(agent, new_tools)  # agent.messages preserved
 
 Traditional frameworks require agent recreation to change tools, losing conversation state. Strands maintains memory while tools change dynamically.
 
-Learn more: [Strands Tool Registry](https://strandsagents.com/docs/user-guide/concepts/tools/)
+Learn more: [Strands Tool Registry](https://strandsagents.com/docs/user-guide/concepts/tools/overview/)
 
 ## Setup
 
@@ -72,7 +72,7 @@ Learn more: [Strands Tool Registry](https://strandsagents.com/docs/user-guide/co
 
 This demo uses Amazon Bedrock by default (requires AWS credentials). Strands Agents uses Bedrock when no model is specified.
 
-You can swap the model for any provider supported by Strands — Amazon Bedrock, Anthropic, Ollama, etc. See [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/) for configuration.
+You can swap the model for any provider supported by Strands — Amazon Bedrock, Anthropic, Ollama, etc. See [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/bedrock/) for configuration.
 
 ### Configure Environment Variables
 
@@ -201,7 +201,7 @@ for query in queries:
 - Add/remove tools between any two queries
 - Production-ready for long conversations
 
-Learn more: [Strands Agent Architecture](https://strandsagents.com/docs/user-guide/concepts/agents/)
+Learn more: [Strands Agent Architecture](https://strandsagents.com/docs/user-guide/concepts/agents/agent-loop/)
 
 - [Search for tools in your Amazon Bedrock AgentCore gateway with a natural language query](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-using-mcp-semantic-search.html?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
 

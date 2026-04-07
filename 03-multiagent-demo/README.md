@@ -6,7 +6,7 @@
 [![Strands Agents](https://img.shields.io/badge/Strands_Agents-1.27+-00B4D8.svg?style=flat)](https://strandsagents.com)
 [![Swarm](https://img.shields.io/badge/Pattern-Executor→Validator→Critic-green.svg?style=flat)](https://strandsagents.com/docs/user-guide/concepts/multi-agent/swarm/)
 
-> Single agents hallucinate without detection—they claim success when operations fail and fabricate responses. Multi-agent validation with Executor → Validator → Critic pattern catches these errors through cross-validation. We'll build a travel booking system with Strands Agents Swarm that detects invalid hotels and returns explicit FAILED status instead of hallucinating alternatives.
+> Single agents hallucinate without detection: they claim success when operations fail and fabricate responses. Multi-agent validation catches these errors through cross-validation using an **Executor → Validator → Critic** pipeline (three specialized agents where each one checks the previous agent's output). This demo builds a travel booking system with Strands Agents Swarm that detects invalid hotels and returns explicit FAILED status instead of hallucinating alternatives.
 
 Based on research: [Teaming LLMs to Detect and Mitigate Hallucinations](https://arxiv.org/pdf/2510.19507)
 
@@ -36,7 +36,7 @@ Multiple specialized agents that validate each other, enhanced with Graph-RAG:
 
 This demo uses Amazon Bedrock by default (requires AWS credentials). Strands Agents uses Bedrock when no model is specified.
 
-You can swap the model for any provider supported by Strands — Amazon Bedrock, Anthropic, Ollama, etc. See [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/) for configuration.
+You can swap the model for any provider supported by Strands — Amazon Bedrock, Anthropic, Ollama, etc. See [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/bedrock/) for configuration.
 
 ### Setup
 ```bash

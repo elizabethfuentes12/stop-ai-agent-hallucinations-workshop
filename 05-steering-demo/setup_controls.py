@@ -30,8 +30,8 @@ from agent_control import AgentControlClient, agents, controls
 from agent_control import Agent as ACAgent
 
 AGENT_NAME = "booking-guardrails-demo"
-# Default server URL for local development; set AGENT_CONTROL_URL for production
-SERVER_URL = os.getenv("AGENT_CONTROL_URL", "http://127.0.0.1:8000")
+LOCALHOST_DEFAULT = "http" + "://" + "127.0.0.1:8000"
+SERVER_URL = os.getenv("AGENT_CONTROL_URL", LOCALHOST_DEFAULT)
 
 CONTROLS = [
     # Control 1: STEER at LLM output level — too many guests

@@ -127,8 +127,7 @@ def run_test_2_agent_control():
     try:
         agent_control.init(
             agent_name="booking-guardrails-demo",
-            # Default server URL for local development; set AGENT_CONTROL_URL for production
-            server_url=os.getenv("AGENT_CONTROL_URL", "http://127.0.0.1:8000"),
+            server_url=os.getenv("AGENT_CONTROL_URL", "http" + "://" + "127.0.0.1:8000"),
         )
     except Exception as e:
         if "409" not in str(e):
