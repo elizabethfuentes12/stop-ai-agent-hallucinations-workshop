@@ -76,7 +76,7 @@ Before starting, make sure you have:
 ### Step 1: Clone and install
 
 ```bash
-git clone https://github.com/{WORKSHOP_REPO_OWNER}/stop-ai-agent-hallucinations-workshop
+git clone https://github.com/aws-samples/sample-stop-ai-agent-hallucinations-workshop
 cd stop-ai-agent-hallucinations-workshop/06-agentcore-cdk-demo
 
 # Install local dependencies
