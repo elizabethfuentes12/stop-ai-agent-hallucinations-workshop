@@ -79,14 +79,14 @@ NEO4J_PASSWORD=your_neo4j_password_here
 ```
 
 **How to get credentials:**
-- **AWS Credentials**: Configure via `aws configure` (Amazon Bedrock access required)
-- **Neo4j Password**: Retrieved from AWS Secrets Manager or the password you set during Neo4j setup
+- **AWS Credentials**: Install the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) and run `aws configure` with your Access Key ID and Secret Access Key. Amazon Bedrock access is required in `us-east-1`.
+- **Neo4j Password**: Use the password you set when starting Neo4j (see Step 5 of the workshop setup), or retrieve it from AWS Secrets Manager if running at an AWS event.
 
 ### 3. Download and Extract Data
 
 This demo uses the [Hotel Booking Demand dataset](https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand) adapted as hotel FAQ documents for knowledge graph construction.
 
-**At an AWS Event:** The data is pre-loaded. Skip this step.
+**At an AWS Event:** The workshop environment pre-loads the data on the Code Editor EC2 instance. Skip this step.
 
 **Self-paced:** Download `hotel-faqs.zip` from the workshop assets and extract:
 
