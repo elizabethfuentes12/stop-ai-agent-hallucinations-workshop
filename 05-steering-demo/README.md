@@ -196,7 +196,7 @@ Stop the Agent Control server following the [shutdown instructions](https://docs
 
 ### What is the difference between Agent Control and Amazon Bedrock AgentCore?
 
-They are different products. **Agent Control** is an open-source guardrail server that evaluates agent actions and returns steer/deny decisions — it runs locally or on any infrastructure. **Amazon Bedrock AgentCore** is an AWS managed service for hosting and deploying agents in production with MCP routing, observability, and scaling. Demo 05 uses Agent Control for steering; [Demo 06](../06-agentcore-production-demo/) uses Amazon Bedrock AgentCore for production deployment.
+They are different products. **Agent Control** is an open-source guardrail server that evaluates agent actions and returns steer/deny decisions — it runs locally or on any infrastructure. **Amazon Bedrock AgentCore** is an AWS managed service for hosting and deploying agents in production with MCP routing, observability, and scaling. Demo 05 uses Agent Control for steering; [Demo 06](../06-agentcore-cdk-demo/) uses Amazon Bedrock AgentCore for production deployment.
 
 ### When should I use steering (Agent Control) instead of blocking (hooks)?
 
@@ -211,7 +211,7 @@ Yes. The steer-instead-of-block pattern is framework-agnostic. Agent Control int
 ## Navigation
 
 - **Previous:** [Demo 04 - Neurosymbolic Guardrails](../04-neurosymbolic-demo/)
-- **Next:** [Demo 06 - Amazon Bedrock AgentCore Production](../06-agentcore-production-demo/) — Deploy all techniques to production on AWS
+- **Next:** [Demo 06 - Amazon Bedrock AgentCore Production](../06-agentcore-cdk-demo/) — Deploy all techniques to production on AWS
 
 ---
 

@@ -66,11 +66,11 @@ Learn more: [Strands Tool Registry](https://strandsagents.com/docs/user-guide/co
 
 - Python 3.9+
 - [Strands Agents](https://strandsagents.com) — AI agent framework
-- Optional: Neo4j connection for real hotel data (from `../01-hotel-rag-demo`)
+- Optional: Neo4j connection for real hotel data (from `../01-graphrag-demo`)
 
 ### Model
 
-This demo uses OpenAI with GPT-4o-mini by default (requires `OPENAI_API_KEY` environment variable).
+This demo uses Amazon Bedrock by default (requires AWS credentials). Strands Agents uses Bedrock when no model is specified.
 
 You can swap the model for any provider supported by Strands — Amazon Bedrock, Anthropic, Ollama, etc. See [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/) for configuration.
 
@@ -248,7 +248,7 @@ Yes. The core pattern — embedding tool descriptions with FAISS and filtering b
 
 ## Navigation
 
-- **Previous:** [Demo 01 - Graph-RAG vs RAG](../01-faq-graphrag-demo/)
+- **Previous:** [Demo 01 - Graph-RAG vs RAG](../01-graphrag-demo/)
 - **Next:** [Demo 03 - Multi-Agent Validation](../03-multiagent-demo/) — Cross-validate tool selections with Executor → Validator → Critic
 
 ---

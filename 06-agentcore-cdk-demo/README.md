@@ -77,7 +77,7 @@ Before starting, make sure you have:
 
 ```bash
 git clone https://github.com/{WORKSHOP_REPO_OWNER}/stop-ai-agent-hallucinations-workshop
-cd stop-ai-agent-hallucinations-workshop/06-agentcore-production-demo
+cd stop-ai-agent-hallucinations-workshop/06-agentcore-cdk-demo
 
 # Install local dependencies
 uv venv && uv pip install -r requirements.txt
@@ -109,7 +109,7 @@ CDK will create all the AWS resources and output the ARNs you need. Note the `Ag
 ### Step 4: Seed the hotel data
 
 ```bash
-cd ..   # Back to 06-agentcore-production-demo/
+cd ..   # Back to 06-agentcore-cdk-demo/
 AWS_DEFAULT_REGION=us-east-1 uv run python seed_data.py
 ```
 
@@ -139,7 +139,7 @@ GraphRAG adds a knowledge graph for answering questions about hotel amenities, p
 3. Choose a name (e.g. `hotel-graphrag`) and region
 4. Save the connection URI and password — you'll need them in Step 3
 
-> **What is Neo4j?** [Neo4j](https://neo4j.com/) is a graph database that stores data as nodes and relationships instead of rows and columns. This lets the agent answer questions like "What amenities does the Grand Hotel have?" by traversing the graph directly (following the connections between data points), instead of guessing from text chunks. Learn more in [demo 01](../01-faq-graphrag-demo/).
+> **What is Neo4j?** [Neo4j](https://neo4j.com/) is a graph database that stores data as nodes and relationships instead of rows and columns. This lets the agent answer questions like "What amenities does the Grand Hotel have?" by traversing the graph directly (following the connections between data points), instead of guessing from text chunks. Learn more in [demo 01](../01-graphrag-demo/).
 
 ### Step 2: Deploy the GraphRAG stack
 
@@ -299,7 +299,7 @@ Monitor progress in the [Step Functions Console](https://console.aws.amazon.com/
 ## File Structure
 
 ```
-06-agentcore-production-demo/
+06-agentcore-cdk-demo/
 ├── test_agent_local.ipynb          # Test locally before deploying
 ├── local_tools.py                  # Strands @tool functions (DynamoDB, for local testing)
 ├── config.py                       # Table names from environment
@@ -449,8 +449,8 @@ This demo uses Strands Agents for the agent framework. The production patterns d
 
 ## Navigation
 
-- **Previous:** [Demo 05 - Agent Control Steering](../05-agent-control-demo/)
-- **Start from the beginning:** [Demo 01 - Graph-RAG vs RAG](../01-faq-graphrag-demo/)
+- **Previous:** [Demo 05 - Agent Control Steering](../05-steering-demo/)
+- **Start from the beginning:** [Demo 01 - Graph-RAG vs RAG](../01-graphrag-demo/)
 
 ---
 

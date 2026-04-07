@@ -34,7 +34,7 @@ Multiple specialized agents that validate each other, enhanced with Graph-RAG:
 
 ### Model
 
-This demo uses OpenAI with GPT-4o-mini by default (requires `OPENAI_API_KEY` environment variable).
+This demo uses Amazon Bedrock by default (requires AWS credentials). Strands Agents uses Bedrock when no model is specified.
 
 You can swap the model for any provider supported by Strands — Amazon Bedrock, Anthropic, Ollama, etc. See [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/) for configuration.
 
@@ -193,7 +193,7 @@ The swarm returns a `Status.FAILED` result with an explanation of what went wron
 
 ### Does multi-agent validation increase latency?
 
-Yes, multi-agent validation adds latency because multiple LLM calls are needed (Executor + Validator + Critic). However, the tradeoff is significantly higher accuracy and an audit trail of cross-validation. For production use, [Demo 06](../06-agentcore-production-demo/) shows how to achieve similar validation with a single `validate_booking_rules` tool backed by DynamoDB for lower latency.
+Yes, multi-agent validation adds latency because multiple LLM calls are needed (Executor + Validator + Critic). However, the tradeoff is significantly higher accuracy and an audit trail of cross-validation. For production use, [Demo 06](../06-agentcore-cdk-demo/) shows how to achieve similar validation with a single `validate_booking_rules` tool backed by DynamoDB for lower latency.
 
 This demo uses Strands Agents Swarm. Similar multi-agent patterns can be implemented in LangGraph, CrewAI, AutoGen, or any framework that supports agent-to-agent handoffs.
 

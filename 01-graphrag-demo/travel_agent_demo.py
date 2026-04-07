@@ -13,14 +13,35 @@ from strands import Agent, tool
 from neo4j import GraphDatabase
 import faiss
 import json
-from sentence_transformers import SentenceTransformer
+import boto3
+import numpy as np
 
 NEO4J_URI = os.getenv("NEO4J_URI", "neo4j://127.0.0.1:7687")
 NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
 NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "password")
 
+# Amazon Bedrock Nova 2 for embeddings
+_bedrock = boto3.client("bedrock-runtime", region_name="us-east-1")
+
+def _embed(text):
+    """Embed text using Amazon Bedrock Nova 2 Multimodal Embeddings."""
+    resp = _bedrock.invoke_model(
+        modelId="amazon.nova-2-multimodal-embeddings-v1:0",
+        body=json.dumps({
+            "taskType": "SINGLE_EMBEDDING",
+            "singleEmbeddingParams": {
+                "embeddingPurpose": "GENERIC_INDEX",
+                "embeddingDimension": 1024,
+                "text": {"truncationMode": "END", "value": text[:8000]},
+            },
+        }),
+        contentType="application/json",
+        accept="application/json",
+    )
+    result = json.loads(resp["body"].read())
+    return np.array([result["embeddings"][0]["embedding"]], dtype="float32")
+
 # Load vector store for traditional RAG
-model = SentenceTransformer('all-MiniLM-L6-v2')
 index = faiss.read_index("faqs_vector.index")
 with open("faqs_docs.json", "r", encoding="utf-8") as f:
     documents = json.load(f)
@@ -28,8 +49,8 @@ with open("faqs_docs.json", "r", encoding="utf-8") as f:
 @tool
 def search_faqs(query: str) -> str:
     """Search hotel FAQs using vector similarity (Traditional RAG)."""
-    query_embedding = model.encode([query])
-    distances, indices = index.search(query_embedding.astype('float32'), 3)
+    query_embedding = _embed(query)
+    distances, indices = index.search(query_embedding, 3)
     
     results = []
     for idx in indices[0]:

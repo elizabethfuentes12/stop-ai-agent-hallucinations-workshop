@@ -40,7 +40,7 @@ Neurosymbolic integration combines:
 
 ### Model
 
-This demo uses OpenAI with GPT-4o-mini by default (requires `OPENAI_API_KEY` environment variable).
+This demo uses Amazon Bedrock by default (requires AWS credentials). Strands Agents uses Bedrock when no model is specified.
 
 You can swap the model for any provider supported by Strands — Amazon Bedrock, Anthropic, Ollama, etc. See [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/) for configuration.
 
@@ -150,7 +150,7 @@ Yes. Any framework that supports lifecycle hooks or middleware (LangGraph callba
 ## Navigation
 
 - **Previous:** [Demo 03 - Multi-Agent Validation](../03-multiagent-demo/)
-- **Next:** [Demo 05 - Agent Control Steering](../05-agent-control-demo/) — Self-correct instead of blocking
+- **Next:** [Demo 05 - Agent Control Steering](../05-steering-demo/) — Self-correct instead of blocking
 
 ---
 
