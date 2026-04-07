@@ -185,7 +185,7 @@ The `test_multiagent_hallucinations.ipynb` notebook includes:
 
 ### How does multi-agent validation detect hallucinations that single agents miss?
 
-Single agents operate in isolation — when they hallucinate, there is no mechanism to detect the error. Multi-agent validation uses an Executor-Validator-Critic pipeline where each agent cross-checks the previous one's output. The Validator verifies tool calls against ground truth, and the Critic provides a final pass/fail verdict with explicit COMPLETED or FAILED status.
+Single agents operate in isolation. When they hallucinate, there is no mechanism to detect the error. Multi-agent validation uses an Executor-Validator-Critic pipeline where each agent cross-checks the previous one's output. The Validator verifies tool calls against ground truth, and the Critic provides a final pass/fail verdict with explicit COMPLETED or FAILED status.
 
 ### What happens when the multi-agent swarm detects a hallucination?
 
