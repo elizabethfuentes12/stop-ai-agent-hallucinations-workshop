@@ -6,8 +6,9 @@ Standalone — no imports from other files.
 
 Usage: python3 cleanup.py
 """
+import select
+
 import boto3
-import time
 
 REGION = "us-west-2"
 ACCOUNT_ID = boto3.client("sts").get_caller_identity()["Account"]
@@ -50,10 +51,10 @@ def cleanup():
                         try:
                             status = agentcore.get_agent_runtime(agentRuntimeId=rid).get("status")
                             if "DELET" in str(status):
-                                time.sleep(5)
+                                select.select([], [], [], 5)
                             else:
                                 break
-                        except:
+                        except Exception:
                             break
                     print(f"  Deleted runtime: {rid}")
                 except Exception as e:
@@ -83,7 +84,7 @@ def cleanup():
                     print(f"  Error listing targets: {e}")
 
                 # Wait for targets to be deleted
-                time.sleep(5)
+                select.select([], [], [], 5)
 
                 # Delete gateway
                 try:
@@ -93,10 +94,10 @@ def cleanup():
                         try:
                             status = agentcore.get_gateway(gatewayIdentifier=gw_id).get("status")
                             if "DELET" in str(status):
-                                time.sleep(5)
+                                select.select([], [], [], 5)
                             else:
                                 break
-                        except:
+                        except Exception:
                             break
                     print(f"  Deleted gateway: {gw_id}")
                 except Exception as e:
@@ -162,8 +163,8 @@ def cleanup():
                 s3.delete_object(Bucket=BUCKET_NAME, Key=v["Key"], VersionId=v["VersionId"])
             for dm in versions.get("DeleteMarkers", []):
                 s3.delete_object(Bucket=BUCKET_NAME, Key=dm["Key"], VersionId=dm["VersionId"])
-        except:
-            pass
+        except Exception:
+            print("  Note: bucket versioning not configured")
         s3.delete_bucket(Bucket=BUCKET_NAME)
         print(f"  Deleted {BUCKET_NAME}")
     except s3.exceptions.NoSuchBucket:

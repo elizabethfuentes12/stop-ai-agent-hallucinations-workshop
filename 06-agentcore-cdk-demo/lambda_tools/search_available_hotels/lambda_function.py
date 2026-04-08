@@ -53,11 +53,7 @@ def handler(event, context):
         return {"statusCode": 200, "body": "No available hotels found matching your criteria."}
 
     lines = [
-        (
-            f"- {h['name']} ({h['city']}, {h['country']}): "
-            f"{h['stars']} stars, ${int(h['price_per_night'])}/night, "
-            f"{int(h['available_rooms'])} rooms | ID: {h['hotel_id']}"
-        )
+        f"- {h['name']} ({h['city']}, {h['country']}): {h['stars']} stars, ${int(h['price_per_night'])}/night, {int(h['available_rooms'])} rooms | ID: {h['hotel_id']}"
         for h in hotels
     ]
     return {"statusCode": 200, "body": f"Found {len(hotels)} hotel(s):\n" + "\n".join(lines)}
