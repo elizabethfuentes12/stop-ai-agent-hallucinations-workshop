@@ -14,12 +14,16 @@ import os
 
 import boto3
 from neo4j import GraphDatabase
-from neo4j_graphrag.embeddings import OpenAIEmbeddings
 from neo4j_graphrag.experimental.pipeline.kg_builder import SimpleKGPipeline
-from neo4j_graphrag.llm import OpenAILLM
+
+# Bedrock providers (BedrockLLM, BedrockEmbeddings) are defined inline below.
+# No OpenAI API key is required — uses AWS credentials only.
+from neo4j_graphrag.llm.base import LLMInterface, LLMResponse
+from neo4j_graphrag.embeddings.base import Embedder
 
 s3 = boto3.client("s3")
 secrets = boto3.client("secretsmanager")
+bedrock_runtime = boto3.client("bedrock-runtime", region_name=os.environ.get("AWS_REGION", "us-east-1"))
 
 DOCS_S3_BUCKET = os.environ["DOCS_S3_BUCKET"]
 DOCS_S3_PREFIX = os.environ.get("DOCS_S3_PREFIX", "hotel-faqs/")
@@ -29,7 +33,61 @@ SKIP_CLEAR = os.environ.get("SKIP_CLEAR", "false") == "true"
 NEO4J_URI_SECRET_ARN = os.environ["NEO4J_URI_SECRET_ARN"]
 NEO4J_USER_SECRET_ARN = os.environ["NEO4J_USER_SECRET_ARN"]
 NEO4J_PASSWORD_SECRET_ARN = os.environ["NEO4J_PASSWORD_SECRET_ARN"]
-OPENAI_API_KEY_SECRET_ARN = os.environ["OPENAI_API_KEY_SECRET_ARN"]
+
+
+class BedrockEmbeddings(Embedder):
+    """Amazon Bedrock embeddings using Nova 2 Multimodal Embeddings."""
+
+    def __init__(self, model_id="amazon.nova-embed-text-v1:0"):
+        self.model_id = model_id
+
+    def embed_query(self, text: str) -> list:
+        resp = bedrock_runtime.invoke_model(
+            modelId=self.model_id,
+            body=json.dumps({
+                "taskType": "SINGLE_EMBEDDING",
+                "singleEmbeddingParams": {
+                    "embeddingPurpose": "GENERIC_INDEX",
+                    "embeddingDimension": 1024,
+                    "text": {"truncationMode": "END", "value": text[:8000]},
+                },
+            }),
+            contentType="application/json",
+            accept="application/json",
+        )
+        result = json.loads(resp["body"].read())
+        return result["embeddings"][0]["embedding"]
+
+
+class BedrockLLM(LLMInterface):
+    """Amazon Bedrock LLM using Claude via the Converse API."""
+
+    def __init__(self, model_id="us.anthropic.claude-sonnet-4-20250514-v1:0", temperature=0, max_tokens=4096):
+        self.model_id = model_id
+        self.temperature = temperature
+        self.max_tokens = max_tokens
+
+    def invoke(self, input: str, message_history=None, system_instruction=None) -> LLMResponse:
+        messages = []
+        if message_history:
+            for msg in message_history:
+                role = getattr(msg, "role", "user")
+                content = getattr(msg, "content", str(msg))
+                messages.append({"role": role, "content": [{"text": content}]})
+        messages.append({"role": "user", "content": [{"text": input}]})
+        kwargs = {
+            "modelId": self.model_id,
+            "messages": messages,
+            "inferenceConfig": {"temperature": self.temperature, "maxTokens": self.max_tokens},
+        }
+        if system_instruction:
+            kwargs["system"] = [{"text": system_instruction}]
+        response = bedrock_runtime.converse(**kwargs)
+        content = response["output"]["message"]["content"][0]["text"]
+        return LLMResponse(content=content)
+
+    async def ainvoke(self, input: str, message_history=None, system_instruction=None) -> LLMResponse:
+        return self.invoke(input, message_history, system_instruction)
 
 
 def _get_secret(arn):
@@ -94,9 +152,6 @@ def handler(event, context):
     neo4j_uri = _get_secret(NEO4J_URI_SECRET_ARN)
     neo4j_user = _get_secret(NEO4J_USER_SECRET_ARN)
     neo4j_password = _get_secret(NEO4J_PASSWORD_SECRET_ARN)
-    openai_api_key = _get_secret(OPENAI_API_KEY_SECRET_ARN)
-
-    os.environ["OPENAI_API_KEY"] = openai_api_key
 
     print(f"Connecting to Neo4j at {neo4j_uri}...")
     driver = GraphDatabase.driver(neo4j_uri, auth=(neo4j_user, neo4j_password))
@@ -115,12 +170,12 @@ def handler(event, context):
         with driver.session() as session:
             session.run("MATCH (n) DETACH DELETE n")
 
-    llm = OpenAILLM(
-        model_name="gpt-4o-mini",
-        api_key=openai_api_key,
-        model_params={"temperature": 0, "response_format": {"type": "json_object"}},
+    # Amazon Bedrock LLM and embeddings — no OpenAI API key required
+    llm = BedrockLLM(
+        model_id="us.anthropic.claude-sonnet-4-20250514-v1:0",
+        temperature=0,
     )
-    embedder = OpenAIEmbeddings(model="text-embedding-3-small")
+    embedder = BedrockEmbeddings(model_id="amazon.nova-embed-text-v1:0")
 
     total, errors = asyncio.run(_build_graph(docs, driver, llm, embedder))
 

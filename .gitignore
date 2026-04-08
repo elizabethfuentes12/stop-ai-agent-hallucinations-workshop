@@ -67,8 +67,10 @@ deployment_package.zip
 *.zip
 **/lambda_tools/**/package/
 
-# AgentCore CLI config (contains AWS account IDs, ARNs, local paths)
+# AgentCore CLI config and generated files (contain AWS account IDs, ARNs, local paths)
 .bedrock_agentcore.yaml
+06-agentcore-boto3-demo/Dockerfile
+06-agentcore-boto3-demo/.dockerignore
 
 # Node (CDK)
 node_modules/
