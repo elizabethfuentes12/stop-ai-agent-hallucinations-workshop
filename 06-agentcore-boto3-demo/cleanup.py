@@ -6,11 +6,12 @@ Standalone — no imports from other files.
 
 Usage: python3 cleanup.py
 """
+import os
 import select
 
 import boto3
 
-REGION = "us-west-2"
+REGION = os.environ.get("AWS_REGION", "us-east-1")
 ACCOUNT_ID = boto3.client("sts").get_caller_identity()["Account"]
 
 dynamodb = boto3.client("dynamodb", region_name=REGION)

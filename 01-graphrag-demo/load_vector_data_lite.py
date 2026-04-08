@@ -6,12 +6,13 @@ Build LITE FAISS vector store from hotel FAQ documents using Amazon Bedrock Nova
 LITE VERSION: Processes only 30 documents (10% of full dataset) for faster testing.
 """
 import json
+import os
 import faiss
 import boto3
 from pathlib import Path
 
 MODEL_ID = "amazon.nova-2-multimodal-embeddings-v1:0"
-REGION = "us-east-1"
+REGION = os.environ.get("AWS_REGION", "us-east-1")
 DIMENSIONS = 1024
 MAX_DOCS = 30
 

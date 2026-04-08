@@ -11,6 +11,7 @@ No OpenAI API key required — uses AWS credentials only.
 """
 
 import json
+import os
 import boto3
 from neo4j_graphrag.llm.base import LLMInterface, LLMResponse
 from neo4j_graphrag.embeddings.base import Embedder
@@ -22,7 +23,7 @@ class BedrockEmbeddings(Embedder):
     def __init__(
         self,
         model_id: str = "amazon.nova-2-multimodal-embeddings-v1:0",
-        region_name: str = "us-east-1",
+        region_name: str = os.environ.get("AWS_REGION", "us-east-1"),
         dimensions: int = 1024,
     ):
         self.model_id = model_id
@@ -53,7 +54,7 @@ class BedrockLLM(LLMInterface):
     def __init__(
         self,
         model_id: str = "us.anthropic.claude-sonnet-4-20250514-v1:0",
-        region_name: str = "us-east-1",
+        region_name: str = os.environ.get("AWS_REGION", "us-east-1"),
         temperature: float = 0,
         max_tokens: int = 4096,
     ):

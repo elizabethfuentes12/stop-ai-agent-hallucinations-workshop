@@ -37,12 +37,12 @@ async def build_graph():
     # LLM and embedder — Amazon Bedrock (no OpenAI API key needed)
     llm = BedrockLLM(
         model_id="us.anthropic.claude-sonnet-4-20250514-v1:0",
-        region_name="us-east-1",
+        region_name=os.environ.get("AWS_REGION", "us-east-1"),
         temperature=0,
     )
     embedder = BedrockEmbeddings(
         model_id="amazon.nova-embed-text-v1:0",
-        region_name="us-east-1",
+        region_name=os.environ.get("AWS_REGION", "us-east-1"),
     )
 
     # No hardcoded schema - the LLM automatically discovers entities from the text,
