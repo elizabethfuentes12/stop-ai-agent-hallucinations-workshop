@@ -28,9 +28,16 @@ Get up and running with [Strands Agents](https://strandsagents.com) in under 30 
 
 - Python 3.9+
 - [uv](https://docs.astral.sh/uv/) package manager
-- AWS credentials configured with [Amazon Bedrock](https://aws.amazon.com/bedrock/) access
 
-**At an AWS event:** dependencies are pre-installed. Run the first notebook cell as-is.
+**At an AWS event:** AWS credentials and dependencies are pre-configured. Run the first notebook cell as-is — no setup needed.
+
+**Self-paced:** Configure your AWS credentials and enable Bedrock model access:
+
+```bash
+aws configure   # or set AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY / AWS_REGION
+```
+
+Then enable the model in the [Bedrock Model Access console](https://console.aws.amazon.com/bedrock/home#/modelaccess) (`us.anthropic.claude-sonnet-4-5` or equivalent).
 
 ---
 
@@ -49,7 +56,7 @@ Open `getting_started_strands.ipynb` in your IDE (VS Code, Kiro, or any editor w
 
 ### 1. Creating an Agent
 
-An agent combines an LLM with a system prompt and optional tools. [Amazon Bedrock](https://aws.amazon.com/bedrock/) is the default model provider — no extra configuration needed if your AWS credentials are set.
+An agent combines an LLM with a system prompt and optional tools. [Amazon Bedrock](https://aws.amazon.com/bedrock/) is the default model provider. At an AWS event, credentials are pre-configured. Self-paced users need to configure AWS credentials first (see Prerequisites above).
 
 ```python
 from strands import Agent
@@ -162,7 +169,7 @@ The agent uses the function name and docstring as the tool's description when de
 
 ### Do I need an AWS account to run this notebook?
 
-Yes. All agents in this workshop use [Amazon Bedrock](https://aws.amazon.com/bedrock/) as the default LLM provider, which requires an AWS account with Bedrock access. Enable the model (`us.anthropic.claude-sonnet-4-5` or equivalent) in the [Bedrock Model Access console](https://console.aws.amazon.com/bedrock/home#/modelaccess) before running.
+Yes, if running self-paced. You need an AWS account with [Amazon Bedrock](https://aws.amazon.com/bedrock/) access and the model enabled in the [Bedrock Model Access console](https://console.aws.amazon.com/bedrock/home#/modelaccess). At an AWS event, the account and credentials are provided — no setup required.
 
 ### Can I use a different LLM provider?
 
