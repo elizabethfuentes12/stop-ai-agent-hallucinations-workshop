@@ -2,15 +2,13 @@
 
 [![Python](https://img.shields.io/badge/Python-3.9+-3776AB.svg?style=flat&logo=python&logoColor=white)](https://python.org)
 [![Strands Agents](https://img.shields.io/badge/Strands_Agents-1.27+-00B4D8.svg?style=flat)](https://strandsagents.com)
-[![AgentCore](https://img.shields.io/badge/Bedrock-AgentCore-FF9900.svg?style=flat&logo=amazon-aws)](https://aws.amazon.com/bedrock/agentcore/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)
+[![Amazon Bedrock](https://img.shields.io/badge/Amazon-Bedrock-FF9900.svg?style=flat&logo=amazon-aws)](https://aws.amazon.com/bedrock/)
 [![Neo4j](https://img.shields.io/badge/Neo4j-Graph--RAG-4581C3.svg?style=flat&logo=neo4j)](https://neo4j.com)
 [![License: MIT-0](https://img.shields.io/badge/License-MIT--0-green.svg)](LICENSE)
 
-> **AI agents hallucinate statistics, pick wrong tools, ignore business rules, and claim success when operations fail.** This repository provides 6 hands-on demos, from research-backed local experiments to production deployment on AWS, showing how to detect, prevent, and self-correct these failures using Graph-RAG, semantic tool filtering, multi-agent validation, neurosymbolic guardrails, [Agent Control](https://github.com/agentcontrol/agent-control) steering, and [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) for production deployment.
+> **AI agents hallucinate statistics, pick wrong tools, ignore business rules, and claim success when operations fail.** This repository provides 6 hands-on demos showing how to detect, prevent, and self-correct these failures using Graph-RAG, semantic tool filtering, multi-agent validation, neurosymbolic guardrails, [Agent Control](https://github.com/agentcontrol/agent-control) steering, and production deployment on [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/).
 
-Built with [Strands Agents](https://strandsagents.com). Similar patterns can be applied in LangGraph, AutoGen, CrewAI, or other agent frameworks.
-
-> **Complexity note:** Demos 01-05 run locally with minimal setup. Demo 06 requires familiarity with [AWS CDK](https://aws.amazon.com/cdk/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) and core AWS services. New to CDK? We recommend completing the [CDK Workshop](https://cdkworkshop.com/) (2-3 hours) or reviewing the [CDK Getting Started guide](https://docs.aws.amazon.com/cdk/v2/guide/getting-started.html) before proceeding. Demos 01-05 do not require CDK knowledge.
+Built with [Strands Agents](https://strandsagents.com) and Amazon Bedrock. Similar patterns can be applied in LangGraph, AutoGen, CrewAI, or other agent frameworks.
 
 ![Why AI Agents Fail — 6 progressive demos from hallucination research to production deployment on AWS](images/why-ai-agents-fail-six-demos-progressive-flow.png)
 
@@ -25,11 +23,7 @@ Built with [Strands Agents](https://strandsagents.com). Similar patterns can be 
 | 03 | [Multi-Agent Validation](./03-multiagent-demo/) | Undetected hallucinations, fabricated responses | Executor-Validator-Critic cross-check pipeline | ![Swarm](https://img.shields.io/badge/Swarm-green?style=flat) |
 | 04 | [Neurosymbolic Guardrails](./04-neurosymbolic-demo/) | Agents ignoring business rules in prompts | Symbolic rules enforced via lifecycle hooks | ![Hooks](https://img.shields.io/badge/Hooks-purple?style=flat) |
 | 05 | [Agent Control Steering](./05-steering-demo/) | Hard-blocking stops the task instead of fixing it | Agent self-corrects instead of failing | ![Agent Control](https://img.shields.io/badge/Agent_Control-orange?style=flat) |
-| 06 | [Amazon Bedrock AgentCore Production](./06-agentcore-cdk-demo/) | Taking all techniques to production on AWS | Full deployment with CDK, Lambda, DynamoDB, Amazon Bedrock AgentCore | ![AWS CDK](https://img.shields.io/badge/CDK-v2-FF9900?style=flat&logo=amazon-aws) ![DynamoDB](https://img.shields.io/badge/DynamoDB-4053D6?style=flat&logo=amazon-dynamodb) ![Lambda](https://img.shields.io/badge/Lambda-FF9900?style=flat&logo=aws-lambda) |
-
-### Demo 06 — Production Architecture
-
-![Demo 06 Production Architecture — Amazon Bedrock AgentCore with Lambda, DynamoDB, Graph-RAG, and steering rules](./06-agentcore-cdk-demo/images/architecture.svg)
+| 06 | [Amazon Bedrock AgentCore](./06-agentcore-boto3-demo/) | Taking all techniques to production on AWS | Hotel booking agent deployed on Bedrock AgentCore with Lambda tools and DynamoDB | ![AgentCore](https://img.shields.io/badge/Bedrock-AgentCore-FF9900?style=flat&logo=amazon-aws) ![DynamoDB](https://img.shields.io/badge/DynamoDB-4053D6?style=flat&logo=amazon-dynamodb) ![Lambda](https://img.shields.io/badge/Lambda-FF9900?style=flat&logo=aws-lambda) |
 
 ---
 
@@ -41,7 +35,9 @@ Each demo builds on the previous one. You can run any demo independently, but th
 
 **Phase 2 — Detect & Prevent:** Demos 03-04 show *how to catch* failures — multi-agent validation and symbolic rule enforcement.
 
-**Phase 3 — Self-Correct & Deploy:** Demo 05 shows *how to steer* agents to self-correct instead of blocking (Agent Control), and Demo 06 shows *how to ship* all techniques to production on AWS (Amazon Bedrock AgentCore, DynamoDB, Lambda).
+**Phase 3 — Self-Correct:** Demo 05 shows *how to steer* agents to self-correct instead of blocking (Agent Control).
+
+**Phase 4 — Deploy to Production:** Demo 06 shows *how to ship* all techniques to production on AWS (Amazon Bedrock AgentCore, DynamoDB, Lambda).
 
 ---
 
@@ -51,7 +47,7 @@ Each demo builds on the previous one. You can run any demo independently, but th
 
 - Python 3.9+
 - [uv](https://docs.astral.sh/uv/) package manager
-- [OpenAI API key](https://platform.openai.com/api-keys) (or any [Strands-supported provider](https://strandsagents.com/docs/user-guide/concepts/model-providers/amazon-bedrock/): Amazon Bedrock, Anthropic, Ollama)
+- AWS account with [Amazon Bedrock](https://aws.amazon.com/bedrock/) access (Claude Sonnet 4 enabled in your region)
 
 ### Run Any Demo
 
@@ -59,15 +55,31 @@ Each demo builds on the previous one. You can run any demo independently, but th
 cd 01-graphrag-demo   # or any demo folder
 uv venv && uv pip install -r requirements.txt
 
-# Create .env with your API key
-echo "OPENAI_API_KEY=your-key-here" > .env
-
 # Run the demo
 uv run <main_script>.py
 # Or open the .ipynb notebook in your IDE (VS Code, Kiro, or any editor with notebook support)
 ```
 
 Each demo README has specific setup instructions and prerequisites.
+
+### Neo4j Setup (Demo 01)
+
+Demo 01 requires a Neo4j instance to build and query the knowledge graph.
+
+**Running as part of a workshop:** A Neo4j Aura instance will be provided. You will receive the connection credentials (`NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`) at the start of the session — add them to a `.env` file in `01-graphrag-demo/`.
+
+**Running independently:** Create your own free Neo4j Aura instance:
+
+1. Go to [console.neo4j.io](https://console.neo4j.io) and create a free **AuraDB** instance
+2. Download the credentials file when prompted — it contains your URI, username, and password
+3. Create a `.env` file in `01-graphrag-demo/`:
+   ```
+   NEO4J_URI=neo4j+s://<your-instance>.databases.neo4j.io
+   NEO4J_USERNAME=neo4j
+   NEO4J_PASSWORD=<your-password>
+   ```
+4. Enable the **APOC** plugin in your Aura instance settings
+5. Run `build_graph_lite.py` (30 docs, ~15 min) or `build_graph.py` (300 docs, ~2 hours) to populate the graph
 
 ---
 
@@ -83,11 +95,11 @@ Yes. The patterns (Graph-RAG, semantic tool filtering, multi-agent validation, n
 
 ### Do I need an AWS account to run the demos?
 
-Only demo 06 (production deployment) requires an AWS account. Demos 01-05 run entirely locally with just Python and an OpenAI API key (or any supported LLM provider).
+Yes. All demos use Amazon Bedrock (Claude Sonnet 4) as the default LLM provider. You need an AWS account with Bedrock access enabled in your region.
 
 ### How long does it take to run each demo?
 
-Demos 02-05 run in under 5 minutes. Demo 01 has a lite mode (30 docs, ~15 minutes) and full mode (300 docs, ~2 hours) for building the knowledge graph. Demo 06 deployment takes ~20 minutes with CDK.
+Demos 02-05 run in under 5 minutes. Demo 01 has a lite mode (30 docs, ~15 minutes) and full mode (300 docs, ~2 hours) for building the knowledge graph.
 
 ### What LLM providers are supported?
 
@@ -97,13 +109,13 @@ All demos default to Amazon Bedrock (Claude Sonnet 4) but work with any provider
 
 ## Troubleshooting
 
-**OpenAI API errors:** Verify your `OPENAI_API_KEY` is set in a `.env` file. Get one at [platform.openai.com/api-keys](https://platform.openai.com/api-keys).
+**Bedrock access denied:** Ensure the model (`us.anthropic.claude-sonnet-4-5` or similar) is enabled in your region via the [Bedrock Model Access console](https://console.aws.amazon.com/bedrock/home#/modelaccess).
 
-**Neo4j connection fails (demo 01):** Install [Neo4j Desktop](https://neo4j.com/download/) with the APOC plugin enabled, then restart.
+**Neo4j connection fails (demo 01):** Verify `NEO4J_URI`, `NEO4J_USERNAME`, and `NEO4J_PASSWORD` are set in your `.env` file and that APOC is enabled on your Aura instance.
 
 **OpenTelemetry warnings:** "Failed to detach context" warnings in demos 03-05 are harmless and do not affect functionality.
 
-**Model alternatives:** Change the model in any demo by modifying the `OpenAIModel()` constructor. See [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/amazon-bedrock/) for all supported options.
+**Model alternatives:** Change the model in any demo by modifying the `BedrockModel(model_id=...)` call. See [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/amazon-bedrock/) for all supported options.
 
 For demo-specific issues, check the troubleshooting section in each demo's README.
 
