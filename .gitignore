@@ -64,7 +64,7 @@ cdk.context.json
 # Deployment packages (built artifacts, not source)
 deployment_package/
 deployment_package.zip
-#*.zip
+*.zip
 **/lambda_tools/**/package/
 
 # AgentCore CLI config and generated files (contain AWS account IDs, ARNs, local paths)
