@@ -19,6 +19,12 @@ iam = boto3.client("iam")
 lambda_client = boto3.client("lambda", region_name=REGION)
 agentcore = boto3.client("bedrock-agentcore-control", region_name=REGION)
 s3 = boto3.client("s3", region_name=REGION)
+codebuild = boto3.client("codebuild", region_name=REGION)
+ecr = boto3.client("ecr", region_name=REGION)
+
+ECR_REPO_NAME = "bedrock-agentcore-hotelbookingagent"
+CODEBUILD_PROJECT = f"{ECR_REPO_NAME}-builder"
+CODEBUILD_ROLE = f"AmazonBedrockAgentCoreSDKCodeBuild-{REGION}-{ACCOUNT_ID[:8]}"
 
 RUNTIME_NAME = "HotelBookingAgent"
 GATEWAY_NAME = "HotelBookingGateway"
@@ -172,6 +178,56 @@ def cleanup():
         pass
     except Exception as e:
         print(f"  Error: {e}")
+
+    # 7. Delete CodeBuild project
+    print("\n7. Deleting CodeBuild project...")
+    try:
+        codebuild.delete_project(name=CODEBUILD_PROJECT)
+        print(f"  Deleted {CODEBUILD_PROJECT}")
+    except Exception as e:
+        if "does not exist" in str(e) or "not found" in str(e).lower():
+            pass
+        else:
+            print(f"  Error: {e}")
+
+    # 8. Delete ECR repository (and all images)
+    print("\n8. Deleting ECR repository...")
+    try:
+        ecr.delete_repository(repositoryName=ECR_REPO_NAME, force=True)
+        print(f"  Deleted {ECR_REPO_NAME}")
+    except ecr.exceptions.RepositoryNotFoundException:
+        pass
+    except Exception as e:
+        print(f"  Error: {e}")
+
+    # 9. Delete CodeBuild IAM role
+    print("\n9. Deleting CodeBuild IAM role...")
+    try:
+        cb_roles = iam.list_roles(PathPrefix="/")["Roles"]
+        for role in cb_roles:
+            if role["RoleName"].startswith("AmazonBedrockAgentCoreSDKCodeBuild"):
+                rn = role["RoleName"]
+                try:
+                    for pol in iam.list_attached_role_policies(RoleName=rn)["AttachedPolicies"]:
+                        iam.detach_role_policy(RoleName=rn, PolicyArn=pol["PolicyArn"])
+                    for pn in iam.list_role_policies(RoleName=rn)["PolicyNames"]:
+                        iam.delete_role_policy(RoleName=rn, PolicyName=pn)
+                    iam.delete_role(RoleName=rn)
+                    print(f"  Deleted {rn}")
+                except Exception as e:
+                    print(f"  Error: {rn}: {e}")
+    except Exception as e:
+        print(f"  Skip: {e}")
+
+    # 10. Delete starter toolkit config (contains old runtime IDs)
+    print("\n10. Deleting starter toolkit config...")
+    import glob
+    for config_file in glob.glob(".bedrock_agentcore*.yaml") + glob.glob(os.path.expanduser("~/.bedrock_agentcore*.yaml")):
+        try:
+            os.remove(config_file)
+            print(f"  Deleted {config_file}")
+        except Exception:
+            pass
 
     print("\n" + "=" * 60)
     print("CLEANUP COMPLETE")
