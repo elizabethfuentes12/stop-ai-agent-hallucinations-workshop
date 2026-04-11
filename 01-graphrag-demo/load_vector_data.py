@@ -1,3 +1,4 @@
+import os
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: MIT-0
 """Load hotel FAQ documents into a FAISS vector index using Amazon Bedrock Nova 2."""
@@ -7,7 +8,7 @@ import boto3
 from pathlib import Path
 
 MODEL_ID = "amazon.nova-2-multimodal-embeddings-v1:0"
-REGION = "us-east-1"
+REGION = os.environ.get("AWS_REGION", "us-east-1")
 DIMENSIONS = 1024
 
 

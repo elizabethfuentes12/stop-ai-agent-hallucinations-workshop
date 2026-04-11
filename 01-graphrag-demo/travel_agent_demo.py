@@ -21,7 +21,7 @@ NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
 NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "password")
 
 # Amazon Bedrock Nova 2 for embeddings
-_bedrock = boto3.client("bedrock-runtime", region_name="us-east-1")
+_bedrock = boto3.client("bedrock-runtime", region_name=os.environ.get("AWS_REGION", "us-east-1"))
 
 def _embed(text):
     """Embed text using Amazon Bedrock Nova 2 Multimodal Embeddings."""

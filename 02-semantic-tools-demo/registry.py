@@ -1,3 +1,4 @@
+import os
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: MIT-0
 """
@@ -20,7 +21,7 @@ _tools = []
 
 # --- Amazon Bedrock Nova 2 Embeddings (default) ---
 MODEL_ID = "amazon.nova-2-multimodal-embeddings-v1:0"
-REGION = "us-east-1"
+REGION = os.environ.get("AWS_REGION", "us-east-1")
 DIMENSIONS = 1024
 
 # --- Local model alternative (uncomment to use instead of Bedrock) ---
