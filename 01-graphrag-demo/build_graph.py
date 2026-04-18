@@ -39,7 +39,7 @@ async def build_graph():
         temperature=0,
     )
     embedder = BedrockEmbeddings(
-        model_id="amazon.nova-embed-text-v1:0",
+        model_id="amazon.nova-2-multimodal-embeddings-v1:0",
         region_name=os.environ.get("AWS_REGION", "us-east-1"),
     )
 
