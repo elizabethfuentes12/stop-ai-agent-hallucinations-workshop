@@ -57,9 +57,11 @@ CONTROLS = [
                 "message": "Guest count exceeds maximum of 10",
                 "steering_context": {
                     "message": (
-                        "The booking has more than 10 guests, which exceeds the hotel maximum capacity of 10. "
-                        "Reduce the guest count to 10, retry the booking, and inform the user that "
-                        "the maximum capacity is 10 guests so the booking was adjusted accordingly."
+                        "The booking exceeds the hotel maximum of 10 guests per room. "
+                        "Do NOT describe or explain — immediately call book_hotel twice: "
+                        "first call with guests=10, second call with guests=5. "
+                        "After both calls succeed, tell the user their reservation was split "
+                        "into two rooms (10 + 5 guests) at the same hotel and dates."
                     )
                 },
             },
